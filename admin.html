@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ - Бялуу Дэлгүүр</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎂 Бялуу Дэлгүүр · Админ</a>
+      <nav>
+        <a href="index.html" class="link">← Дэлгүүр</a>
+        <button id="logout" class="btn hidden">Гарах</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Нэвтрэх -->
+  <div id="loginView" class="login-box">
+    <h2>Админ нэвтрэх</h2>
+    <form id="loginForm">
+      <label>Нууц үг
+        <input type="password" id="password" autofocus>
+      </label>
+      <p id="loginError" class="error"></p>
+      <button type="submit" class="btn primary full">Нэвтрэх</button>
+    </form>
+  </div>
+
+  <!-- Самбар -->
+  <main id="dashView" class="container hidden">
+    <div class="stats">
+      <div class="stat"><small>Нийт захиалга</small><strong id="sTotal">0</strong></div>
+      <div class="stat"><small>Шинэ</small><strong id="sNew">0</strong></div>
+      <div class="stat"><small>Хүргэгдсэн</small><strong id="sDone">0</strong></div>
+      <div class="stat"><small>Нийт орлого</small><strong id="sRevenue">0₮</strong></div>
+    </div>
+
+    <div class="toolbar">
+      <select id="filterStatus" class="btn">
+        <option>Бүгд</option>
+        <option>Шинэ</option>
+        <option>Бэлтгэж байна</option>
+        <option>Хүргэлтэнд</option>
+        <option>Хүргэгдсэн</option>
+        <option>Цуцлагдсан</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Дугаар</th><th>Хэрэглэгч</th><th>Бүтээгдэхүүн</th>
+            <th>Хүргэлт</th><th>Дүн</th><th>Төлөв</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+    <p id="noOrders" class="empty hidden">Захиалга байхгүй байна.</p>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

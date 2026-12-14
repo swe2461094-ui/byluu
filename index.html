@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бялуу Дэлгүүр - Онлайн захиалга</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎂 Бялуу Дэлгүүр</a>
+      <nav>
+        <a href="admin.html" class="link">Админ</a>
+        <button id="openCart" class="btn cart-btn">🛒 Сагс <span id="cartCount">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Шинэхэн бялууг гэрт тань хүргэнэ</h1>
+      <p>Хүссэн бялуугаа сонгоод онлайнаар захиалаарай.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="Бялуу хайх...">
+      <div id="categories" class="categories"></div>
+    </div>
+    <div id="products" class="grid"></div>
+    <p id="empty" class="empty hidden">Бүтээгдэхүүн олдсонгүй.</p>
+  </main>
+
+  <!-- Сагс -->
+  <div id="overlay" class="overlay hidden"></div>
+  <aside id="cartPanel" class="cart-panel">
+    <div class="cart-head">
+      <h2>Таны сагс</h2>
+      <button id="closeCart" class="icon-btn">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="total-row"><span>Нийт:</span><strong id="cartTotal">0₮</strong></div>
+      <button id="checkoutBtn" class="btn primary full">Захиалах</button>
+    </div>
+  </aside>
+
+  <!-- Захиалгын форм -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeCheckout" class="icon-btn modal-close">✕</button>
+      <h2>Захиалгын мэдээлэл</h2>
+      <form id="orderForm" novalidate>
+        <label>Нэр
+          <input type="text" name="name" required>
+        </label>
+        <label>Утасны дугаар
+          <input type="tel" name="phone" placeholder="99112233" required>
+        </label>
+        <label>Хүргэлтийн хаяг
+          <textarea name="address" rows="2" required></textarea>
+        </label>
+        <label>Хүргэлтийн огноо
+          <input type="date" name="date" required>
+        </label>
+        <label>Нэмэлт тайлбар
+          <textarea name="note" rows="2" placeholder="Бялуун дээрх бичвэр г.м"></textarea>
+        </label>
+        <label>Төлбөрийн төрөл
+          <select name="payment">
+            <option>Бэлнээр</option>
+            <option>Дансаар</option>
+          </select>
+        </label>
+        <p id="formError" class="error"></p>
+        <div class="total-row"><span>Нийт дүн:</span><strong id="checkoutTotal">0₮</strong></div>
+        <button type="submit" class="btn primary full">Захиалга баталгаажуулах</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Амжилттай -->
+  <div id="successModal" class="modal hidden">
+    <div class="modal-box center">
+      <div class="big">✅</div>
+      <h2>Захиалга амжилттай!</h2>
+      <p>Таны захиалгын дугаар: <strong id="orderId"></strong></p>
+      <p>Бид тантай удахгүй холбогдоно.</p>
+      <button id="closeSuccess" class="btn primary">Болсон</button>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 Бялуу Дэлгүүр · Улаанбаатар</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
